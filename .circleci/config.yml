@@ -227,9 +227,9 @@ jobs:
           name: "Publish a new Sentry Release"
           command: |
             curl -sL https://sentry.io/get-cli/ | bash
-            sentry-cli releases --org democracy-club-gp new $CIRCLE_SHA1 --project ec-api
-            sentry-cli releases --org democracy-club-gp set-commits --auto $CIRCLE_SHA1
-            sentry-cli releases --org democracy-club-gp finalize $CIRCLE_SHA1
+            sentry release create --org democracy-club-gp --project election-leaflets "$CIRCLE_SHA1"
+            sentry release set-commits --org democracy-club-gp --auto "$CIRCLE_SHA1"
+            sentry release finalize --org democracy-club-gp "$CIRCLE_SHA1"
 
 
 
