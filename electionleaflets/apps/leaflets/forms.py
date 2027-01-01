@@ -11,6 +11,7 @@ from django.utils import timezone
 from formtools.wizard.storage import BaseStorage
 from leaflets.fields import DCDateField
 from leaflets.models import Leaflet, LeafletImage
+from leaflets.people_choices import choose_one_candidacy_per_person
 from localflavor.gb.forms import GBPostcodeField
 
 
@@ -199,22 +200,14 @@ class YNRBallotDataMixin:
         signer = Signer()
 
         people = set()
-
-        for ballot in ballot_data:
-            for candidacy in ballot["candidacies"]:
-                if party and candidacy["party"]["legacy_slug"] not in party:
-                    continue
-                candidacy["ballot"] = {
-                    "ballot_paper_id": ballot["ballot_paper_id"],
-                    "ballot_title": f"{ballot['election']['name']}: {ballot['post']['label']}",
-                    "election_id": ballot["election"]["election_id"],
-                    "election_name": ballot["election"]["name"],
-                }
-                data = (
-                    signer.sign(json.dumps(candidacy)),
-                    candidacy["person"]["name"],
-                )
-                people.add(data)
+        for candidacy in choose_one_candidacy_per_person(
+            ballot_data, party=party, for_date=self.FOR_DATE
+        ):
+            data = (
+                signer.sign(json.dumps(candidacy)),
+                candidacy["person"]["name"],
+            )
+            people.add(data)
         return people
 
 
