@@ -55,7 +55,9 @@ def choose_one_candidacy_per_person(ballot_data, party=None, for_date=None):
     target = _as_date(for_date)
     chosen = {}
     for ballot in ballot_data:
-        election_date = _as_date((ballot.get("election") or {}).get("election_date"))
+        election_date = _as_date(
+            (ballot.get("election") or {}).get("election_date")
+        )
         for candidacy in ballot.get("candidacies") or []:
             if party and candidacy["party"]["legacy_slug"] not in party:
                 continue

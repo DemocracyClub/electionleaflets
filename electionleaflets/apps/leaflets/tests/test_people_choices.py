@@ -33,7 +33,10 @@ def test_same_person_on_three_ballots_is_one_choice():
     )
     assert len(chosen) == 1
     assert chosen[0]["person"]["id"] == 9158
-    assert chosen[0]["ballot"]["ballot_paper_id"] == "local.example.2024-05-02.ward"
+    assert (
+        chosen[0]["ballot"]["ballot_paper_id"]
+        == "local.example.2024-05-02.ward"
+    )
 
 
 def test_without_a_leaflet_date_the_latest_election_is_kept():
